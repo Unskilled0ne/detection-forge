@@ -1,0 +1,39 @@
+title: Bot Host Fingerprinting One-Liner
+id: 6a2f9c37-8e4d-4b10-93d8-f0a1b2c3de05
+status: experimental
+description: |
+  SSH bots run a fixed fingerprint right after login: CPU model and count, memory and
+  architecture, chained in one line, to decide whether the host is worth a miner and to
+  spot honeypots. A single `uname -a` is normal; the chain is not.
+author: Vasilis Tsiamouras
+date: 2026-12-02
+tags:
+  - attack.discovery
+  - attack.t1082
+  - attack.t1497.001
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  cpu:
+    CommandLine|contains:
+      - '/proc/cpuinfo'
+      - 'nproc'
+      - 'lscpu'
+  second_probe:
+    CommandLine|contains:
+      - 'free -m'
+      - 'uname -m'
+      - 'uname -a'
+      - '/proc/meminfo'
+      - 'crontab -l'
+      - 'w;'
+  chained:
+    CommandLine|contains:
+      - ';'
+      - '&&'
+      - '|'
+  condition: cpu and second_probe and chained
+falsepositives:
+  - Interactive troubleshooting that chains commands
+level: medium

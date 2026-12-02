@@ -1,0 +1,8 @@
+# Upstream Sigma rules compiled alongside the custom ones, pinned to an exact commit.
+# SigmaHQ rules are under the Detection Rule License 1.1; they are fetched, not vendored.
+sigmahq:
+  commit: 5fe667d1135e87fd0172173004ef7de4199927e4
+  include:
+    - rules/linux/process_creation/*.yml
+  # Rule IDs excluded after review, with the reason.
+  exclude: []

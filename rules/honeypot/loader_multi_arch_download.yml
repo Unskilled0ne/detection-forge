@@ -1,0 +1,40 @@
+title: Multi-Architecture Bot Loader Download Chain
+id: 7c1f2a9e-3d4b-4e8a-9f60-1b2c3d4e5f01
+status: experimental
+description: |
+  IoT bot loaders (Mirai, Gafgyt and descendants) change to a writable directory, fetch
+  a payload or per-architecture binaries, make them executable and run them in one line.
+references:
+  - https://github.com/jgamblin/Mirai-Source-Code
+author: Vasilis Tsiamouras
+date: 2026-12-02
+tags:
+  - attack.command-and-control
+  - attack.t1105
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  writable_dir:
+    CommandLine|contains:
+      - 'cd /tmp'
+      - 'cd /var/run'
+      - 'cd /dev/shm'
+      - 'cd /mnt'
+  download:
+    CommandLine|contains:
+      - 'wget '
+      - 'curl '
+      - 'tftp '
+      - 'ftpget '
+  make_executable:
+    CommandLine|contains:
+      - 'chmod 777'
+      - 'chmod +x'
+      - 'chmod 755'
+  condition: writable_dir and download and make_executable
+falsepositives:
+  - Installer one-liners that build in /tmp, rarely typed interactively on servers
+level: high

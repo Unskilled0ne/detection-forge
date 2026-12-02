@@ -1,0 +1,50 @@
+# Everyday commands no rule may fire on. Each line is replayed as an attacker command.
+ls -la
+cd /tmp
+pwd
+whoami
+id
+uname -a
+cat /etc/hostname
+cat /proc/cpuinfo
+free -m
+df -h
+ps aux
+top -b -n 1
+uptime
+w
+last
+echo hello
+exit
+history
+ifconfig
+ip addr
+netstat -tulpn
+ss -tulpn
+hostname
+date
+cat /etc/os-release
+lscpu
+nproc
+mount
+env
+which python3
+python3 --version
+apt list --installed
+dpkg -l
+systemctl status sshd
+journalctl -n 20
+tail -n 50 /var/log/syslog
+grep root /etc/group
+find /home -maxdepth 1
+du -sh /var
+vi /etc/motd
+nano notes.txt
+ping -c 1 8.8.8.8
+dig example.org
+curl -I https://example.org
+wget --version
+git status
+docker ps
+crontab -l
+sudo -l

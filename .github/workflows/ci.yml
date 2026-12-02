@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  forge:
+    name: Compile and prove in Wazuh
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet -e '.[dev]'
+
+      - name: Lint and unit tests
+        run: |
+          .venv/bin/ruff check forge tests
+          .venv/bin/ruff format --check forge tests
+          .venv/bin/python -m pytest -q tests
+
+      - name: Fetch pinned SigmaHQ rules
+        run: .venv/bin/forge fetch
+
+      # Starts wazuh/wazuh-manager:4.14.11, loads the compiled rules and replays every
+      # synthesised, hand-written and benign event through wazuh-logtest.
+      - name: Prove every branch in a real Wazuh manager
+        run: .venv/bin/forge test
+
+      - name: Compiled output is committed and current
+        run: |
+          .venv/bin/forge compile
+          git diff --exit-code -- dist ids

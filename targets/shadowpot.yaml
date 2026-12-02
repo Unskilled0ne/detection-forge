@@ -1,0 +1,37 @@
+# ShadowPot honeypot sessions, shipped by a Wazuh agent with log_format json.
+# Sigma's linux/process_creation rules run against the command each attacker typed.
+name: shadowpot
+description: Commands typed by attackers in the ShadowPot SSH honeypot
+location: /var/log/shadowpot/shadowpot.json
+id_range: [101100, 101999]
+
+base_rules: |
+  <rule id="101000" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="honeypot">^ShadowPot$</field>
+    <description>ShadowPot honeypot event</description>
+  </rule>
+
+  <rule id="101001" level="0">
+    <if_sid>101000</if_sid>
+    <field name="event_type">^command_exec$</field>
+    <description>ShadowPot: command executed by an attacker</description>
+  </rule>
+
+logsources:
+  - match: {product: linux, category: process_creation}
+    parent_sid: 101001
+    fields:
+      CommandLine: command
+      # There is no process image on a honeypot, only the typed command. Image is
+      # matched as a command word (with or without a path) anywhere in the line.
+      Image: {field: command, image: true}
+      User: auth.username
+
+# Shape of a synthesised test event; the command is filled in per test.
+event_template:
+  honeypot: ShadowPot
+  event_type: command_exec
+  session_id: forge-test
+  source: {ip: 198.51.100.7, port: 40000}
+  auth: {username: root}

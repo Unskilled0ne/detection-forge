@@ -1,0 +1,325 @@
+{
+  "name": "detection-forge: shadowpot",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "2 = Sigma rule compiled to Wazuh and proven in the engine; 1 = compiled, not proven.",
+  "gradient": {
+    "colors": [
+      "#ffe766",
+      "#8ec843"
+    ],
+    "minValue": 1,
+    "maxValue": 2
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1007",
+      "score": 2,
+      "comment": "Crontab Enumeration; ESXi Network Configuration Discovery Via ESXCLI; ESXi Storage Information Discovery Via ESXCLI; ESXi System Information Discovery Via ESXCLI; ESXi VM List Discovery Via ESXCLI; ESXi VSAN Information Discovery Via ESXCLI"
+    },
+    {
+      "techniqueID": "T1014",
+      "score": 2,
+      "comment": "Triple Cross eBPF Rootkit Install Commands"
+    },
+    {
+      "techniqueID": "T1016",
+      "score": 2,
+      "comment": "System Network Discovery - Linux"
+    },
+    {
+      "techniqueID": "T1018",
+      "score": 2,
+      "comment": "Linux Remote System Discovery"
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 2,
+      "comment": "Decode Base64 Encoded Text"
+    },
+    {
+      "techniqueID": "T1027.010",
+      "score": 2,
+      "comment": "Python One-Liners with Base64 Decoding - Linux"
+    },
+    {
+      "techniqueID": "T1027.011",
+      "score": 1,
+      "comment": "Process Execution From Shared Memory Directory"
+    },
+    {
+      "techniqueID": "T1033",
+      "score": 2,
+      "comment": "ESXi Network Configuration Discovery Via ESXCLI; ESXi Storage Information Discovery Via ESXCLI; ESXi System Information Discovery Via ESXCLI; ESXi VM List Discovery Via ESXCLI; ESXi VSAN Information Discovery Via ESXCLI"
+    },
+    {
+      "techniqueID": "T1036",
+      "score": 1,
+      "comment": "Potentially Suspicious Execution From Tmp Folder"
+    },
+    {
+      "techniqueID": "T1046",
+      "score": 2,
+      "comment": "Linux Network Service Scanning Tools Execution; Pnscan Binary Data Transmission Activity"
+    },
+    {
+      "techniqueID": "T1048.003",
+      "score": 2,
+      "comment": "Python WebServer Execution - Linux"
+    },
+    {
+      "techniqueID": "T1049",
+      "score": 2,
+      "comment": "System Network Connections Discovery - Linux"
+    },
+    {
+      "techniqueID": "T1053.002",
+      "score": 2,
+      "comment": "Scheduled Task/Job At"
+    },
+    {
+      "techniqueID": "T1053.003",
+      "score": 2,
+      "comment": "Scheduled Cron Task/Job - Linux"
+    },
+    {
+      "techniqueID": "T1055.009",
+      "score": 2,
+      "comment": "Potential Linux Process Code Injection Via DD Utility"
+    },
+    {
+      "techniqueID": "T1059",
+      "score": 2,
+      "comment": "Capsh Shell Invocation - Linux; Inline Python Execution - Spawn Shell Via OS System Library; Potential Netcat Reverse Shell Execution; Potential Xterm Reverse Shell; Python Spawning Pretty TTY Via PTY Module; Shell Execution via Rsync - Linux; Shell Invocation Via Ssh - Linux; Suspicious Invocation of Shell via AWK - Linux; Vim GTFOBin Abuse - Linux"
+    },
+    {
+      "techniqueID": "T1059.004",
+      "score": 2,
+      "comment": "BPFtrace Unsafe Option Usage; Multi-Architecture Bot Loader Download Chain; Nohup Execution; Shell Invocation via Env Command - Linux; Suspicious Download and Execute Pattern via Curl/Wget"
+    },
+    {
+      "techniqueID": "T1059.006",
+      "score": 2,
+      "comment": "Python One-Liners with Base64 Decoding - Linux"
+    },
+    {
+      "techniqueID": "T1059.012",
+      "score": 2,
+      "comment": "ESXi Account Creation Via ESXCLI; ESXi Admin Permission Assigned To Account Via ESXCLI; ESXi Network Configuration Discovery Via ESXCLI; ESXi Storage Information Discovery Via ESXCLI; ESXi Syslog Configuration Change Via ESXCLI; ESXi System Information Discovery Via ESXCLI; ESXi VM Kill Via ESXCLI; ESXi VM List Discovery Via ESXCLI; ESXi VSAN Information Discovery Via ESXCLI"
+    },
+    {
+      "techniqueID": "T1068",
+      "score": 2,
+      "comment": "Linux Sudo Chroot Execution"
+    },
+    {
+      "techniqueID": "T1069.001",
+      "score": 2,
+      "comment": "Local Groups Discovery Attempt - Linux"
+    },
+    {
+      "techniqueID": "T1070",
+      "score": 2,
+      "comment": "Linux Package Uninstall"
+    },
+    {
+      "techniqueID": "T1070.004",
+      "score": 2,
+      "comment": "File Deletion"
+    },
+    {
+      "techniqueID": "T1070.006",
+      "score": 2,
+      "comment": "Touch Suspicious Service File"
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 2,
+      "comment": "Suspicious Curl Change User Agents - Linux"
+    },
+    {
+      "techniqueID": "T1082",
+      "score": 2,
+      "comment": "Bot Host Fingerprinting One-Liner; Container Residence Discovery Via Proc Virtual FS; Docker Container Discovery Via Dockerenv Listing; OS Architecture Discovery Via Grep; Potential Container Discovery Via Inodes Listing; Potential GobRAT File Discovery Via Grep; System Information Discovery"
+    },
+    {
+      "techniqueID": "T1083",
+      "score": 2,
+      "comment": "Capabilities Discovery - Linux; File and Directory Discovery - Linux; PUA - TruffleHog Execution - Linux; Potential Discovery Activity Using Find - Linux; Shell Execution GCC  - Linux; Shell Execution via Find - Linux; Shell Execution via Flock - Linux; Shell Execution via Nice - Linux; Shell Invocation via Apt - Linux; Vim GTFOBin Abuse - Linux"
+    },
+    {
+      "techniqueID": "T1090",
+      "score": 2,
+      "comment": "Connection Proxy"
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 2,
+      "comment": "Compromised Account Password Changed From The Command Line; ESXi Admin Permission Assigned To Account Via ESXCLI"
+    },
+    {
+      "techniqueID": "T1098.004",
+      "score": 2,
+      "comment": "Outlaw mdrfckr SSH Key Persistence"
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 2,
+      "comment": "Curl Usage on Linux; Download File To Potentially Suspicious Directory Via Wget; Multi-Architecture Bot Loader Download Chain; Suspicious Curl File Upload - Linux"
+    },
+    {
+      "techniqueID": "T1115",
+      "score": 2,
+      "comment": "Clipboard Collection with Xclip Tool"
+    },
+    {
+      "techniqueID": "T1136",
+      "score": 2,
+      "comment": "ESXi Account Creation Via ESXCLI"
+    },
+    {
+      "techniqueID": "T1140",
+      "score": 2,
+      "comment": "Linux Base64 Encoded Pipe to Shell; Linux Base64 Encoded Shebang In CLI; Linux Shell Pipe to Shell"
+    },
+    {
+      "techniqueID": "T1203",
+      "score": 2,
+      "comment": "Suspicious Download and Execute Pattern via Curl/Wget"
+    },
+    {
+      "techniqueID": "T1219.002",
+      "score": 2,
+      "comment": "Potential Linux Amazon SSM Agent Hijacking"
+    },
+    {
+      "techniqueID": "T1222.002",
+      "score": 2,
+      "comment": "Outlaw mdrfckr SSH Key Persistence; Remove Immutable File Attribute"
+    },
+    {
+      "techniqueID": "T1485",
+      "score": 1,
+      "comment": "DD File Overwrite"
+    },
+    {
+      "techniqueID": "T1489",
+      "score": 2,
+      "comment": "Competing Cryptominer Processes Killed"
+    },
+    {
+      "techniqueID": "T1496",
+      "score": 2,
+      "comment": "Competing Cryptominer Processes Killed; Linux Crypto Mining Indicators"
+    },
+    {
+      "techniqueID": "T1497.001",
+      "score": 2,
+      "comment": "Bot Host Fingerprinting One-Liner"
+    },
+    {
+      "techniqueID": "T1518.001",
+      "score": 2,
+      "comment": "Security Software Discovery - Linux"
+    },
+    {
+      "techniqueID": "T1529",
+      "score": 2,
+      "comment": "ESXi VM Kill Via ESXCLI"
+    },
+    {
+      "techniqueID": "T1531",
+      "score": 2,
+      "comment": "Compromised Account Password Changed From The Command Line; Group Has Been Deleted Via Groupdel; User Has Been Deleted Via Userdel"
+    },
+    {
+      "techniqueID": "T1548",
+      "score": 2,
+      "comment": "Linux Doas Tool Execution; Linux Setgid Capability Set on a Binary via Setcap Utility; Linux Setuid Capability Set on a Binary via Setcap Utility"
+    },
+    {
+      "techniqueID": "T1548.001",
+      "score": 2,
+      "comment": "Setuid and Setgid"
+    },
+    {
+      "techniqueID": "T1552.001",
+      "score": 2,
+      "comment": "Copy Passwd Or Shadow From TMP Path; Linux Recon Indicators; PUA - TruffleHog Execution - Linux"
+    },
+    {
+      "techniqueID": "T1553.004",
+      "score": 2,
+      "comment": "Install Root Certificate; Suspicious Package Installed - Linux"
+    },
+    {
+      "techniqueID": "T1554",
+      "score": 2,
+      "comment": "Linux Setgid Capability Set on a Binary via Setcap Utility; Linux Setuid Capability Set on a Binary via Setcap Utility"
+    },
+    {
+      "techniqueID": "T1564",
+      "score": 2,
+      "comment": "Mount Execution With Hidepid Parameter"
+    },
+    {
+      "techniqueID": "T1565.001",
+      "score": 2,
+      "comment": "History File Deletion; Potential Suspicious Change To Sensitive/Critical Files"
+    },
+    {
+      "techniqueID": "T1567",
+      "score": 2,
+      "comment": "Suspicious Curl File Upload - Linux"
+    },
+    {
+      "techniqueID": "T1587",
+      "score": 2,
+      "comment": "Linux HackTool Execution"
+    },
+    {
+      "techniqueID": "T1592.004",
+      "score": 2,
+      "comment": "Access of Sudoers File Content; Linux Recon Indicators; Print History File Contents"
+    },
+    {
+      "techniqueID": "T1593.003",
+      "score": 2,
+      "comment": "Suspicious Git Clone - Linux"
+    },
+    {
+      "techniqueID": "T1653",
+      "score": 2,
+      "comment": "Mask System Power Settings Via Systemctl"
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 2,
+      "comment": "ESXi Syslog Configuration Change Via ESXCLI; Kaspersky Endpoint Security Stopped Via CommandLine - Linux"
+    },
+    {
+      "techniqueID": "T1685.004",
+      "score": 1,
+      "comment": "Audit Rules Deleted Via Auditctl"
+    },
+    {
+      "techniqueID": "T1685.006",
+      "score": 2,
+      "comment": "Linux Logs Clearing Attempts; Syslog Clearing or Removal Via System Utilities"
+    },
+    {
+      "techniqueID": "T1686",
+      "score": 2,
+      "comment": "Disabling Security Tools; Flush Iptables Ufw Chain; UFW Disable Attempt"
+    },
+    {
+      "techniqueID": "T1690",
+      "score": 2,
+      "comment": "ESXi Syslog Configuration Change Via ESXCLI"
+    }
+  ]
+}

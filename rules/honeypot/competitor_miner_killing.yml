@@ -1,0 +1,36 @@
+title: Competing Cryptominer Processes Killed
+id: 4e8b1c26-7f3d-4a59-b2c7-e8f9a0b1cd04
+status: experimental
+description: |
+  Mining bots kill other miners and bots before starting their own, by name (kinsing,
+  xmrig, kdevtmpfsi, ...) or by grepping ps output and piping PIDs to kill -9.
+author: Vasilis Tsiamouras
+date: 2026-12-02
+tags:
+  - attack.impact
+  - attack.t1489
+  - attack.t1496
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  kill_tool:
+    CommandLine|contains:
+      - 'pkill'
+      - 'killall'
+      - 'kill -9'
+      - 'xargs kill'
+  miner_names:
+    CommandLine|contains:
+      - 'xmrig'
+      - 'kinsing'
+      - 'kdevtmpfsi'
+      - 'minerd'
+      - 'cpuminer'
+      - 'cryptonight'
+      - 'sysupdate'
+      - 'networkservice'
+  condition: kill_tool and miner_names
+falsepositives:
+  - Administrators cleaning up an infected host
+level: high

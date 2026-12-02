@@ -1,0 +1,30 @@
+title: Outlaw mdrfckr SSH Key Persistence
+id: 2b6e8d41-5a7c-4f93-8e21-c4d5e6f7a802
+status: experimental
+description: |
+  The long-running "mdrfckr" SSH campaign (attributed to the Outlaw group) unlocks the
+  .ssh directory with chattr or its renamed copy "lockr", replaces authorized_keys with a
+  key whose comment is "mdrfckr" and locks it again.
+references:
+  - https://www.trendmicro.com/en_us/research/23/i/outlaw-cryptojacking.html
+author: Vasilis Tsiamouras
+date: 2026-12-02
+tags:
+  - attack.persistence
+  - attack.t1098.004
+  - attack.defense-evasion
+  - attack.t1222.002
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  key_comment:
+    CommandLine|contains: 'mdrfckr'
+  unlock:
+    CommandLine|contains:
+      - 'chattr -ia .ssh'
+      - 'lockr -ia .ssh'
+  condition: key_comment or unlock
+falsepositives:
+  - None known
+level: critical

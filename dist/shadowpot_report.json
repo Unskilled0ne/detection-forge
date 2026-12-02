@@ -1,0 +1,63 @@
+{
+  "target": "shadowpot",
+  "sigma_rules": 114,
+  "wazuh_rules": 179,
+  "skipped": [
+    {
+      "rule": "proc_creation_lnx_celery_worker_shell_spawn.yml",
+      "reason": "field ParentCommandLine is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_chmod_targeting_sensitive_directories.yml",
+      "reason": "field ParentCommandLine is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_git_shell_execution.yml",
+      "reason": "field ParentImage is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_local_account.yml",
+      "reason": "field ParentCommandLine is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_omigod_scx_runasprovider_executescript.yml",
+      "reason": "field LogonId is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_omigod_scx_runasprovider_executeshellcommand.yml",
+      "reason": "field LogonId is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_remote_access_tools_teamviewer_incoming_connection.yml",
+      "reason": "field ParentImage is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_rsync_shell_spawn.yml",
+      "reason": "field ParentImage is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_services_stop_and_disable.yml",
+      "reason": "field ParentCommandLine is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_susp_interactive_bash.yml",
+      "reason": "field ParentCommandLine is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_susp_java_children.yml",
+      "reason": "field ParentImage is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_susp_script_interpretor_spawn_credential_scanner.yml",
+      "reason": "field ParentImage is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_susp_shell_child_process_from_parent_tmp_folder.yml",
+      "reason": "field ParentImage is not available in shadowpot"
+    },
+    {
+      "rule": "proc_creation_lnx_webshell_detection.yml",
+      "reason": "field ParentImage is not available in shadowpot"
+    }
+  ]
+}
