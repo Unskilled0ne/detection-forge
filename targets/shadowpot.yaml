@@ -5,6 +5,9 @@ description: Commands typed by attackers in the ShadowPot SSH honeypot
 location: /var/log/shadowpot/shadowpot.json
 id_range: [101100, 101999]
 
+# Wazuh's stock rule 86600 ("Suricata messages") claims every JSON event that has a
+# `timestamp` field, and it is evaluated first. ShadowPot events have one, so the base
+# rule hangs off 86600 as well as off the JSON decoder for events without it.
 base_rules: |
   <rule id="101000" level="0">
     <decoded_as>json</decoded_as>
@@ -12,8 +15,14 @@ base_rules: |
     <description>ShadowPot honeypot event</description>
   </rule>
 
+  <rule id="101002" level="0">
+    <if_sid>86600</if_sid>
+    <field name="honeypot">^ShadowPot$</field>
+    <description>ShadowPot honeypot event (claimed by the Suricata JSON rule first)</description>
+  </rule>
+
   <rule id="101001" level="0">
-    <if_sid>101000</if_sid>
+    <if_sid>101000, 101002</if_sid>
     <field name="event_type">^command_exec$</field>
     <description>ShadowPot: command executed by an attacker</description>
   </rule>
@@ -29,7 +38,9 @@ logsources:
       User: auth.username
 
 # Shape of a synthesised test event; the command is filled in per test.
+# Mirrors a real ShadowPot event, including the timestamp that rule 86600 keys on.
 event_template:
+  timestamp: "2026-12-02T03:00:00.000000+00:00"
   honeypot: ShadowPot
   event_type: command_exec
   session_id: forge-test

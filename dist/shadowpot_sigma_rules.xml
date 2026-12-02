@@ -7,8 +7,14 @@
   <description>ShadowPot honeypot event</description>
 </rule>
 
+<rule id="101002" level="0">
+  <if_sid>86600</if_sid>
+  <field name="honeypot">^ShadowPot$</field>
+  <description>ShadowPot honeypot event (claimed by the Suricata JSON rule first)</description>
+</rule>
+
 <rule id="101001" level="0">
-  <if_sid>101000</if_sid>
+  <if_sid>101000, 101002</if_sid>
   <field name="event_type">^command_exec$</field>
   <description>ShadowPot: command executed by an attacker</description>
 </rule>

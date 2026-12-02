@@ -29,6 +29,7 @@ Sigma YAML ──pySigma──▶ condition tree ──DNF──▶ OR of ANDs �
 ### Two findings the engine tests caught
 
 - **Wazuh's XML parser does not decode entities.** An `&` written as `&amp;` inside a character class becomes the five characters `& a m p ;`, so the `m` in `findmnt` satisfied the word boundary after `find` and a *find* rule fired on `findmnt`. The compiler now emits `\x26`, `\x3c` and `\x3e` and refuses any pattern that still contains `<`, `>` or `&`. Python's `re` agreed with the buggy pattern; only the real engine showed the problem.
+- **Stock rule 86600 swallows JSON events with a `timestamp`.** Wazuh's "Suricata messages" rule matches any JSON event with a `timestamp` field and is evaluated before custom rules, so real ShadowPot events never reached the Sigma rules. The homelab's own detection tests caught it; the synthesised events had no timestamp. The test template now mirrors real events and the base rules also hang off 86600.
 - **`wazuh-logtest` writes results to stderr** when stdin is not a terminal, which matters for anyone scripting it.
 
 ### `Image` on command-line-only data
