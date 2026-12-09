@@ -1,3 +1,5 @@
+> **Moved.** This project now lives in [`defense-stack/detection-forge`](https://github.com/Unskilled0ne/defense-stack/tree/main/detection-forge) with its full history. This repository is archived.
+
 # detection-forge
 
 **Write detections once in [Sigma](https://sigmahq.io), compile them to Wazuh, and prove every compiled rule in a real Wazuh engine before it ships.**
